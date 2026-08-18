@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Task 7 - Age Restricted Form</title>
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Inline CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .form-wrapper {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+        }
+
+        .info-badge {
+            display: inline-block;
+            background: #e8f4f8;
+            color: #1e3c72;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>👤 Age Verification Form</h1>
+            <p>Class Task 7 - Age Restricted Form</p>
+        </div>
+
+        <!-- Form Wrapper -->
+        <div class="form-wrapper">
+            <div class="info-badge">⚠️ Age Verification Required - Must be 18 or older</div>
+
+            <!-- Age Verification Form -->
+            <form id="ageForm" onsubmit="handleFormSubmit(event)">
+                <!-- Name Input -->
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input 
+                        type="text" 
+                        id="fullName" 
+                        name="fullName" 
+                        placeholder="Enter your full name"
+                        required
+                    >
+                    <span class="error-message" id="nameError"></span>
+                </div>
+
+                <!-- Age Input (Direct) -->
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input 
+                        type="number" 
+                        id="age" 
+                        name="age" 
+                        placeholder="Enter your age"
+                        min="0"
+                        max="150"
+                        required
+                    >
+                    <span class="error-message" id="ageError"></span>
+                </div>
+
+                <!-- Email Input -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Enter your email"
+                        required
+                    >
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <!-- Terms & Conditions -->
+                <div class="form-group checkbox">
+                    <input 
+                        type="checkbox" 
+                        id="terms" 
+                        name="terms" 
+                        required
+                    >
+                    <label for="terms">I confirm that I am 18 years or older and agree to the terms</label>
+                    <span class="error-message" id="termsError"></span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-submit">Verify Age & Submit</button>
+
+                <!-- Reset Button -->
+                <button type="reset" class="btn-reset">Clear Form</button>
+            </form>
+
+            <!-- Result Section -->
+            <div id="resultSection" class="result-section" style="display: none;">
+                <div class="result-card" id="resultCard"></div>
+                <button onclick="resetForm()" class="btn-reset">Fill Another Form</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; color: white; margin-top: 30px; font-size: 12px;">
+            <p>By: Satwika-Valluri | Email: meharsatwika985@gmail.com</p>
+            <p style="opacity: 0.7; margin-top: 10px;">HTML • CSS • JavaScript Form Validation</p>
+        </div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+
+    <!-- Inline JavaScript -->
+    <script>
+        // Real-time validation as user types
+        document.getElementById('fullName').addEventListener('input', function() {
+            const nameValue = this.value.trim();
+            const nameError = document.getElementById('nameError');
+            
+            if (nameValue.length === 0) {
+                nameError.textContent = '';
+            } else if (nameValue.length < 2) {
+                nameError.textContent = 'Name must be at least 2 characters long';
+            } else if (!/^[a-zA-Z\s'-]+$/.test(nameValue)) {
+                nameError.textContent = 'Name can only contain letters, spaces, hyphens, and apostrophes';
+            } else {
+                nameError.textContent = '';
+            }
+        });
+
+        // Real-time age validation
+        document.getElementById('age').addEventListener('input', function() {
+            const ageValue = parseInt(this.value);
+            const ageError = document.getElementById('ageError');
+            
+            if (this.value === '') {
+                ageError.textContent = '';
+            } else if (isNaN(ageValue)) {
+                ageError.textContent = 'Please enter a valid number';
+            } else if (ageValue < 0 || ageValue > 150) {
+                ageError.textContent = 'Age must be between 0 and 150';
+            } else if (ageValue < 18) {
+                ageError.textContent = '⚠️ You must be 18 or older to proceed';
+                ageError.style.color = '#e74c3c';
+            } else {
+                ageError.textContent = '✓ Age requirement met';
+                ageError.style.color = '#27ae60';
+            }
+        });
+
+        // Real-time email validation
+        document.getElementById('email').addEventListener('input', function() {
+            const emailValue = this.value.trim();
+            const emailError = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (emailValue === '') {
+                emailError.textContent = '';
+            } else if (!emailRegex.test(emailValue)) {
+                emailError.textContent = 'Please enter a valid email address';
+            } else {
+                emailError.textContent = '✓ Valid email';
+                emailError.style.color = '#27ae60';
+            }
+        });
+
+        // Console logging
+        console.log('Age Verification Form - Class Task 7');
+        console.log('Real-time validation enabled');
+        console.log('Keyboard support: Tab to navigate, Enter to submit');
+    </script>
+</body>
+</html>
